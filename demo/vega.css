@@ -1,0 +1,51 @@
+/* Vega nel sito (19/12/2026, Mattias: «sì, animazione Vega più lenta»). Proposta: docs/proposte/2026-12-19-vega. Usata da funzioni.html (#vega) e index.html (#vega-home). */
+/* ---- Vega: stessa pallina dell'app (.sage in app.html) ---- */
+.vg { --d: 128px; position: relative; display: block; width: var(--d); height: var(--d); border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 34% 26%, #effdf5 0, #7ee2a0 17%, #19a463 47%, #05462a 90%);
+  box-shadow: 0 calc(var(--d) * .14) calc(var(--d) * .22) calc(var(--d) * -.12) rgba(6,50,30,.45), inset 0 calc(var(--d) * -.1) calc(var(--d) * .2) rgba(126,226,160,.45), inset 0 calc(var(--d) * .05) calc(var(--d) * .1) rgba(255,255,255,.3); }
+.vg b { position: absolute; inset: 0; transition: transform .8s cubic-bezier(.22,.8,.24,1); transform: translate(var(--gx, 0), var(--gy, 0)); }
+.vg i { position: absolute; top: 34%; width: 13%; height: 28%; border-radius: 50%; background: #fff; }
+.vg i:nth-child(1) { left: 30%; } .vg i:nth-child(2) { right: 30%; }
+
+/* nessun riquadro dietro: Vega sta sulla pagina (Mattias 19/12: «non mettergli riquadro sotto che non ha senso») */
+.vg-scena { position: relative; padding: 12px 0 8px; display: grid; justify-items: center; gap: 18px; }
+.vg-scena h2, .vg-scena .lead { text-align: center; }
+.vg-scena .lead { margin-inline: auto; }
+.vg-f { min-height: 48px; max-width: min(100%, 28em); display: grid; place-items: center; padding: 10px 18px; border-radius: 22px; background: #fff; color: #141418; font-weight: 600; line-height: 1.35; text-align: center; box-shadow: var(--ombra); position: relative; }
+.vg-f::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 3px; background: inherit; transform: rotate(45deg); }
+@media (max-width: 600px) { .vg-f { min-height: 66px; } }
+.vg-v { border-radius: 50%; display: block; }
+/* bordo fisso, senza dissolvenza: con box-shadow animato sopra backdrop-filter Chrome lasciava la scheda vuota (19/12) */
+.vg-tess details.tess.ora { outline: 2px solid var(--ic-verde); }
+
+/* ---- 3: fascia in home ---- */
+.vg-fascia { display: grid; gap: 24px; align-items: center; }
+.vg-fascia .vg-testo { display: grid; gap: 12px; justify-items: start; }
+.vg-fascia .vg-scena { align-content: center; }
+@media (min-width: 700px) { .vg-fascia { grid-template-columns: 1fr 1fr; gap: 48px; } }
+@media (max-width: 699px) { .vg-fascia .vg-testo { justify-items: center; text-align: center; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Vega cresce, il testo sale: una volta sola, quando la sezione entra nello schermo */
+  .vg-js .vg-scena .vg-v { opacity: 0; transform: scale(.6) translateY(24px); }
+  .vg-js .vg-scena .vg-f { opacity: 0; transform: translateY(8px) scale(.94); transform-origin: 50% 100%; }
+  .vg-js .vg-scena.su .vg-v { opacity: 1; transform: none; transition: opacity .6s .3s, transform 1.3s cubic-bezier(.22,.8,.24,1) .3s; }
+  .vg-js .vg-scena.su .vg-f { opacity: 1; transform: none; transition: opacity .45s, transform .5s cubic-bezier(.22,.8,.24,1); }
+  .vg-js .vg-scena.su .vg-f.via { opacity: 0; transform: translateY(6px) scale(.96); transition-duration: .3s; }
+  .su .vg { animation: vg-galleggia 7s ease-in-out infinite; }
+  .su .vg i { animation: vg-occhi 7s 2.5s infinite; }
+}
+@keyframes vg-galleggia { 50% { transform: translateY(-5px) scale(1.02); } }
+@keyframes vg-occhi { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+/* ---- tasto principale con la freccia: il cerchio riempie il tasto col mouse (19/12, sì di Mattias). Sta qui perché lo usano le stesse due pagine ---- */
+.btn.btn-fr { position: relative; overflow: hidden; isolation: isolate; padding-right: 6px; gap: 14px; transition: color .35s; }
+.btn-fr .fr { position: relative; width: 36px; height: 36px; display: grid; place-items: center; color: var(--pieno); }
+.btn-fr .fr::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--su-pieno); }
+.btn-fr .ico { width: 20px; height: 20px; }
+:root[data-tema="scuro"] .btn-fr .fr { color: var(--pieno); }
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn-fr:hover { background: var(--pieno); color: var(--pieno); }
+  .btn-fr:hover .fr::before { transform: scale(18); }
+}
+@media (prefers-reduced-motion: no-preference) { .btn-fr .fr::before { transition: transform .6s cubic-bezier(.22,.8,.24,1); } }

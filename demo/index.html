@@ -1,17 +1,293 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0a"><title>Demo di Zenit</title>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Come funziona ZenitPT, spiegato in 3 minuti</title>
+<meta name="description" content="Cosa fa ZenitPT per un personal trainer: promemoria, disdette, rate, Vega. Cosa decidi tu e quanto tempo ti ridà.">
+<meta name="theme-color" content="#f2f2f7">
+<script>/* tema come l'app dei PT e il sito di prima: senza scelta scuro dalle 22 alle 7; con la scelta (tasto del tema) resta fisso */
+try { var t = localStorage.getItem('zenit-tema'), h = new Date().getHours(); if (t === 'scuro' || (t !== 'chiaro' && (h >= 22 || h < 7))) { document.documentElement.dataset.tema = 'scuro'; } } catch (e) {}</script>
+
+
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/jpeg" href="./assets/zenitpt-mark.jpg">
+<link rel="apple-touch-icon" href="./assets/zenitpt-mark.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZenitPT">
+
+<meta property="og:title" content="Come funziona ZenitPT, spiegato in 3 minuti">
+<meta property="og:description" content="Cosa fa ZenitPT per un personal trainer: promemoria, disdette, rate, Vega. Cosa decidi tu e quanto tempo ti ridà.">
+<meta property="og:image" content="https://zenitpt.it/assets/og-zenitpt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo ZenitPT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Come funziona ZenitPT, spiegato in 3 minuti">
+<meta name="twitter:description" content="Cosa fa ZenitPT per un personal trainer: promemoria, disdette, rate, Vega. Cosa decidi tu e quanto tempo ti ridà.">
+<meta name="twitter:image" content="https://zenitpt.it/assets/og-zenitpt.png">
+<link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./b.css?v=20261219x">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZenitPT","alternateName":["Zenit PT","ZenitPT app per personal trainer"],"url":"https://zenitpt.it/","inLanguage":"it"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://zenitpt.it/#org","name":"ZenitPT","alternateName":"Zenit PT","url":"https://zenitpt.it/","logo":"https://zenitpt.it/assets/zenitpt-mark.jpg","email":"info@zenitpt.it","sameAs":["https://www.instagram.com/zenit_pt/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZenitPT","applicationCategory":"BusinessApplication","operatingSystem":"Web (browser su telefono, tablet e computer)","url":"https://zenitpt.it/funzioni.html","inLanguage":"it","description":"Messaggi WhatsApp ai clienti a nome del personal trainer, agenda, pacchetti e abbonamenti, rate e rinnovi, schede con Zenit Coach, assistente Vega nell'app.","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"19","highPrice":"99","offerCount":"5","url":"https://zenitpt.it/prezzi.html"}}</script>
 <style>
-body{margin:0;background:#0a0a0a;color:#f2f2f2;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px;gap:14px}
-video{width:min(100%,420px);aspect-ratio:9/16;border-radius:16px;background:#000}
-h1{font-size:1.25rem;margin:0;text-align:center}
-p{margin:0;color:#b4b4b4;text-align:center;max-width:420px;line-height:1.5}
-p.nota{font-size:.9rem;color:#9a9a9a}
-.vai{display:flex;flex-direction:column;gap:10px;width:min(100%,420px)}
-.vai a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:12px;font-weight:700;text-decoration:none;box-sizing:border-box}
-.vai a.primo{background:#00e571;color:#04210f}
-.vai a.secondo{border:2px solid #00e571;color:#00e571}
-.vai a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-</style></head>
-<body><h1>Zenit: la demo in 55 secondi</h1><video src="demo.mp4" controls playsinline preload="metadata"></video>
-<p>Vedi la Panoramica con chi non si allena e chi deve rinnovare, l'agenda, le rate che segni con un tocco e i messaggi su WhatsApp che scrive l'assistente a nome tuo. Le schede di allenamento arrivano nella stessa app.</p>
-<div class="vai"><a class="primo" href="https://zenit-area-prova.zenitpt-business.workers.dev/demo">Provala nell'app</a><a class="secondo" href="https://zenitpt.it">Vai a zenitpt.it</a></div>
-<p class="nota">Clienti e chat della demo sono finti: nessun messaggio parte verso nessuno.</p></body></html>
+.guide-l { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-l a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--carta); color: var(--testo); text-decoration: none; font-weight: 550; font-size: 15px; }
+/*GIRO3*/
+/* ---- giro 3 (02/12 sera, Mattias: «alternare destra e sinistra, card troppo statiche e uguali punto dopo punto»).
+   Ogni sezione ha una forma e un movimento suoi: regia in docs/lavoro-2026-12-02/giro3/regia.md. Sta qui e non in b.css, che la home carica e non si tocca. ---- */
+/* da 700 px (prima da 900) testo e tessere affiancati; nelle sezioni .inv il testo va a destra, le .largo prendono tutta la larghezza */
+@media (min-width: 700px) {
+  .blocco { grid-template-columns: .8fr 1.2fr; align-items: start; column-gap: 32px; }
+  .blocco.inv { grid-template-columns: 1.2fr .8fr; }
+  .blocco.inv .sez-testa { order: 2; }
+  .blocco .sez-testa { position: sticky; top: 150px; }
+  .blocco .tel3d { display: block; justify-self: start; margin: 22px 0 0 12px; --tel-l: 150px; }
+  .blocco .tre { grid-template-columns: 1fr; }
+  .blocco details.tess > summary { grid-template-columns: 56px 1fr; column-gap: 16px; padding: 18px 64px 18px 20px; }
+  .blocco details.tess > summary .tondo { grid-row: span 2; }
+  .blocco details.tess > summary::after { top: calc(50% - 16px); }
+  .blocco details.tess > div { padding: 0 64px 20px 92px; }
+  .blocco.largo { grid-template-columns: 1fr; }
+  /* 02/12 sera (Mattias): le tre tessere stanno all'altezza del telefono, non del titolo. Titolo e riga sopra, telefono e tessere sulla stessa riga, centrati */
+  .blocco:not(.largo):has(.tel3d) .sez-testa { display: contents; }
+  .blocco:not(.largo):has(.tel3d) h2 { grid-column: 1; grid-row: 1; }
+  .blocco:not(.largo):has(.tel3d) .sez-testa .lead { grid-column: 1; grid-row: 2; }
+  .blocco:not(.largo):has(.tel3d) .tel3d { grid-column: 1; grid-row: 3; align-self: center; }
+  .blocco:not(.largo):has(.tel3d) .tre { grid-column: 2; grid-row: 3; align-self: center; }
+  .blocco.inv:has(.tel3d) h2, .blocco.inv:has(.tel3d) .sez-testa .lead, .blocco.inv:has(.tel3d) .tel3d { grid-column: 2; }
+  .blocco.inv:has(.tel3d) .tre { grid-column: 1; }
+  .blocco.largo .sez-testa { position: static; }
+  .blocco.largo .tre { grid-template-columns: repeat(3, 1fr); }
+  .blocco.largo details.tess > summary { grid-template-columns: 1fr; padding: 24px 22px; }
+  .blocco.largo details.tess > summary .tondo { grid-row: auto; }
+  .blocco.largo details.tess > summary::after { top: 18px; }
+  .blocco.largo details.tess > div { padding: 0 22px 22px; }
+}
+@media (min-width: 900px) { .blocco .tel3d { --tel-l: 180px; margin-left: 24px; } }
+
+/* 1. Messaggi: fumetti di chat, la seconda e la terza rientrate */
+.f-chat .tess, .f-chat details.tess > summary { border-radius: 24px 24px 24px 6px; }
+@media (min-width: 700px) { .f-chat .tess:nth-child(2) { margin-left: 22px; } .f-chat .tess:nth-child(3) { margin-left: 44px; } }
+/* 2. Agenda: appuntamenti del calendario */
+.f-cal .tess, .f-cal details.tess > summary { border-radius: 12px; }
+.f-cal .tess { box-shadow: inset 5px 0 0 var(--pieno); }
+/* 3. Rate: le carte entrano ruotate come un mazzo e si fermano staccate, come nelle altre sezioni */
+/* 4. Coach: un foglio solo con tre righe, come una scheda */
+.f-foglio .tre { gap: 0; background: var(--carta); border-radius: var(--r); }
+.f-foglio .tess { background: none; border-radius: 0; }
+.f-foglio .tess + .tess { box-shadow: inset 0 1px 0 var(--linea); }
+/* 5. Vega: al centro, icona tonda */
+.f-centro .tondo { border-radius: 50%; }
+@media (min-width: 700px) {
+  .f-centro .sez-testa { max-width: none; justify-items: center; text-align: center; }
+  .f-centro details.tess > summary { justify-items: center; text-align: center; }
+  .f-centro details.tess > div { text-align: center; }
+}
+/* 6. Online: due tessere larghe, i due lati di una videochiamata */
+@media (min-width: 700px) { .blocco.f-due .tre { grid-template-columns: 1fr 1fr; } }
+/* 7. In arrivo: tratteggio verde, senza fondo; una carta sola prende tutta la riga */
+@media (min-width: 700px) { .blocco.f-tratt .tess:only-child { grid-column: 1 / -1; } }
+.f-tratt .tess { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1.5px dashed color-mix(in srgb, var(--ic-verde) 45%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* .gira (b.css) dà linea del tempo e intervallo; qui cambia solo il movimento */
+    .f-chat .gira { animation-name: fz-bolla; transform-origin: 100% 100%; }
+    .f-cal .gira { animation-name: fz-cala; }
+    .f-mazzo .gira { animation-name: fz-mazzo; transform-origin: 0 100%; --fz-r: -5deg; }
+    .f-mazzo .gira:nth-child(2) { --fz-r: 4deg; }
+    .f-mazzo .gira:nth-child(3) { --fz-r: -3deg; }
+    .f-foglio .gira { animation-name: fz-ribalta; transform-origin: 50% 0; }
+    .f-centro .gira { animation-name: fz-cresce; transform-origin: 50% 50%; }
+    .f-due .gira { animation-name: fz-lato; --fz-x: -70px; }
+    .f-due .gira:nth-child(2) { --fz-x: 70px; }
+    .f-tratt .gira { animation-name: fz-sale; }
+  }
+}
+@keyframes fz-bolla { from { opacity: 0; transform: translateX(56px) scale(.82); } 75% { opacity: 1; transform: translateX(-4px) scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes fz-cala { from { opacity: 0; transform: translateY(-56px); } 80% { opacity: 1; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes fz-mazzo { from { opacity: 0; transform: translateY(70px) rotate(var(--fz-r)); } to { opacity: 1; transform: none; } }
+@keyframes fz-ribalta { from { opacity: 0; transform: perspective(900px) rotateX(-85deg); } to { opacity: 1; transform: none; } }
+@keyframes fz-cresce { from { opacity: 0; transform: scale(.6); } 75% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: none; } }
+@keyframes fz-lato { from { opacity: 0; transform: translateX(var(--fz-x)); } to { opacity: 1; transform: none; } }
+@keyframes fz-sale { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+
+/* i movimenti che entrano da destra non devono allargare la pagina (clip non crea un riquadro di scorrimento: .salti resta fermo in alto) */
+@media (max-width: 1199px) { main { overflow-x: clip; } }
+/*FINE-GIRO3*/
+</style>
+<link rel="stylesheet" href="./vetro-sito.css?v=20261219y">
+<link rel="stylesheet" href="./vega.css?v=20261219w">
+<style>
+.conto{display:grid;gap:12px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;padding:22px;background:var(--carta);border-radius:var(--r);box-shadow:var(--ombra)}
+.conto label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.conto output{font-weight:800;color:var(--tinta);font-variant-numeric:tabular-nums}
+.conto input[type=range]{width:100%;min-height:44px;accent-color:var(--pieno)}
+.conto .totale{margin:6px 0 0;color:var(--tenue)}
+.conto .totale b{display:block;font-size:clamp(40px,11vw,60px);line-height:1;letter-spacing:-.03em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.conto .ipotesi summary{cursor:pointer;color:var(--tenue);font-size:.92rem;min-height:44px;display:flex;align-items:center}
+.conto .ipotesi p{color:var(--tenue);font-size:.92rem;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4" fill="#0b0e0c" stroke="none"/><path d="M4 20l8-9 8 9" stroke="#0b0e0c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-soldi" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-coach" viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></symbol>
+  <symbol id="i-vega" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-giro" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></symbol>
+  <symbol id="i-borsa" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-posta" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-scudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+  <symbol id="i-sole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+</svg>
+
+<div class="avanza" aria-hidden="true"><i></i></div>
+<a class="salta" href="#principale">Vai al contenuto</a>
+<header class="testata giro"><div class="barra">
+  <a class="marchio" href="https://zenitpt.it/index.html"><span class="logo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>ZenitPT</a>
+  <nav class="voci" aria-label="Pagine"><a href="https://zenitpt.it/funzioni.html">Funzioni</a><a href="https://zenitpt.it/prezzi.html">Prezzi</a><a href="https://zenitpt.it/domande.html">Domande</a><a href="https://zenitpt.it/aziende.html">Studi</a></nav>
+  <span class="spazio"></span>
+  <button type="button" class="tema-t" id="tema" aria-pressed="false" aria-label="Tema scuro"><svg class="ico luna" aria-hidden="true"><use href="#i-luna"/></svg><svg class="ico sole" aria-hidden="true"><use href="#i-sole"/></svg></button>
+  
+  <a class="btn pri picc" href="https://zenitpt.it/prezzi.html">Prova 14 giorni</a>
+  <details class="menu"><summary class="menu-t" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+    <div class="menu-f"><a href="https://zenitpt.it/index.html">Home</a><a href="https://zenitpt.it/funzioni.html">Funzioni</a><a href="https://zenitpt.it/prezzi.html">Prezzi</a><a href="https://zenitpt.it/domande.html">Domande</a><a href="https://zenitpt.it/aziende.html">Studi e aziende</a><a href="https://zenitpt.it/novita.html">Novità</a><a href="https://zenitpt.it/guide.html">Guide</a><button type="button" class="menu-tema" data-tema-t aria-pressed="false"><span data-tema-scritta>Tema scuro</span></button></div></details>
+</div></header>
+<main id="principale" class="giro">
+
+<div class="testa-p">
+  <p class="occh">Come funziona</p>
+  <h1>Zenit, spiegato in 3 minuti.</h1>
+  <p class="lead">Cosa fa, come lo fa e quanto tempo ti ridà. Tocca una tessera per i dettagli.</p>
+</div>
+
+<section class="blocco" id="tempo" aria-labelledby="t-tempo">
+  <div class="sez-testa">
+    <h2 id="t-tempo">Il lavoro fuori dalla sala</h2>
+    <p class="lead">Promemoria, disdette, rate, la settimana dopo. Fai il conto sui tuoi numeri.</p>
+  </div>
+  <div class="conto">
+    <label for="clienti"><span>Clienti che segui</span><output id="o-clienti" for="clienti">20</output></label>
+    <input id="clienti" type="range" min="5" max="80" value="20">
+    <label for="lezioni"><span>Lezioni a settimana</span><output id="o-lezioni" for="lezioni">40</output></label>
+    <input id="lezioni" type="range" min="5" max="150" value="40">
+    <p class="totale"><b id="totale">1 h 42 min</b> a settimana, fuori dalla sala</p>
+    <details class="ipotesi"><summary>Come lo contiamo</summary><p>È una stima, non una misura: 1 minuto per promemoria, 1 lezione su 10 disdetta e 6 minuti per ricollocarla, 1 rata al mese per cliente e 4 minuti per ricordarla e segnarla, 1 minuto a cliente per fissare la settimana dopo.</p></details>
+  </div>
+</section>
+
+<section class="blocco f-chat" id="lezioni-sez" aria-labelledby="t-lez">
+  <div class="sez-testa">
+    <h2 id="t-lez">Prima della lezione</h2>
+    <p class="lead">I promemoria partono col tuo nome, solo a chi ti ha detto sì.</p>
+    <div class="tel3d" aria-hidden="true"><div class="f3d"><div class="f3d__corpo"><div class="f3d__sc"><img class="ft ft--c" src="./assets/home/tel-chiaro-messaggi.webp" width="480" height="960" alt="" loading="lazy" decoding="async"><img class="ft ft--s" src="./assets/home/tel-scuro-messaggi.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></div></div></div></div>
+  </div>
+  <div class="tre">
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-msg"/></svg></span><h3>12:30 del giorno prima</h3><p>Il promemoria, col tasto Disdici.</p></summary><div><p>Se il cliente non tocca niente, la lezione resta confermata. Ogni messaggio lo accendi o lo spegni tu.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Chi disdice</h3><p>Sceglie tra i tuoi orari liberi.</p></summary><div><p>Se ne sceglie uno, la lezione si sposta nel tuo calendario. Se no, diventa rossa e si scala dal pacchetto.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-giro"/></svg></span><h3>Venerdì alle 19</h3><p>L'invito per la settimana dopo.</p></summary><div><p>La domenica alle 12:30 un secondo invito a chi non ha risposto.</p></div></details>
+  </div>
+</section>
+
+<section class="blocco inv f-cal" id="soldi" aria-labelledby="t-soldi">
+  <div class="sez-testa">
+    <h2 id="t-soldi">Rate e pacchetti</h2>
+    <p class="lead">Sai chi deve pagare senza aprire un foglio.</p>
+    <div class="tel3d dx" aria-hidden="true"><div class="f3d"><div class="f3d__corpo"><div class="f3d__sc"><img class="ft ft--c" src="./assets/home/tel-chiaro-portafoglio.webp" width="480" height="960" alt="" loading="lazy" decoding="async"><img class="ft ft--s" src="./assets/home/tel-scuro-portafoglio.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></div></div></div></div>
+  </div>
+  <div class="tre">
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-soldi"/></svg></span><h3>Alle 9:05</h3><p>Il promemoria della rata, mai di sera.</p></summary><div><p>3 giorni prima della scadenza, poi 3 e 7 giorni dopo. Lo accendi tu.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-ok"/></svg></span><h3>Paga dal link</h3><p>La rata si segna pagata da sola.</p></summary><div><p>Colleghi il tuo Stripe: il cliente paga dal promemoria e i soldi vanno sul tuo conto.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-giro"/></svg></span><h3>Tre lezioni alla fine</h3><p>Parte l'avviso di rinnovo.</p></summary><div><p>Pacchetti a lezioni o abbonamenti a mesi, coi tuoi prezzi. La scadenza si calcola da sola.</p></div></details>
+  </div>
+</section>
+
+<section class="blocco largo f-centro" id="vega" aria-labelledby="t-vega">
+  <div class="vg-scena" data-vega="giro">
+    <div class="vg-f">La sera, una pagina sola.</div>
+    <button class="vg-v" type="button" aria-label="Ferma o fai ripartire gli esempi di Vega"><span class="vg"><b><i></i><i></i></b></span></button>
+    <h2 id="t-vega">Oggi, e Vega</h2>
+    <p class="lead">Lezioni, rate scadute e rinnovi in una pagina. Se chiedi a Vega di fare qualcosa, aspetta il tuo sì.</p>
+  </div>
+  <div class="tre vg-tess">
+    <details class="tess gira" data-dice="Due rate scadute: Marco e Sara."><summary><span class="tondo"><svg class="ico"><use href="#i-vega"/></svg></span><h3>«Chi deve pagarmi?»</h3><p>Risponde con i tuoi numeri.</p></summary><div><p>Quanto c'è da incassare e quali rate sono scadute. Vega sta dentro l'app, ai clienti non scrive.</p></div></details>
+    <details class="tess gira" data-dice="Segno pagata la rata di Marco. Confermi?"><summary><span class="tondo"><svg class="ico"><use href="#i-ok"/></svg></span><h3>«Segna pagata la rata»</h3><p>Lo fa dopo il tuo sì.</p></summary><div><p>Ti mostra cosa sta per fare. Vale per pagamenti, clienti nuovi, pause, note e rinnovi.</p></div></details>
+    <details class="tess gira" data-dice="La scheda di Sara è pronta. La controlli?"><summary><span class="tondo"><svg class="ico"><use href="#i-gente"/></svg></span><h3>Cliente da un vocale</h3><p>Racconti chi è, lei compila la scheda.</p></summary><div><p>Un vocale fino a 3 minuti. Tu correggi la scheda prima di salvarla.</p></div></details>
+  </div>
+  <p class="picc-t">Esempi con nomi inventati.</p>
+</section>
+
+<section class="blocco f-chat" id="su-di-te" aria-labelledby="t-te">
+  <div class="sez-testa">
+    <h2 id="t-te">Si costruisce su di te</h2>
+    <p class="lead">Non cambi il tuo modo di lavorare: Zenit si mette sopra.</p>
+    <div class="tel3d" aria-hidden="true"><div class="f3d"><div class="f3d__corpo"><div class="f3d__sc"><img class="ft ft--c" src="./assets/home/tel-chiaro-agenda.webp" width="480" height="960" alt="" loading="lazy" decoding="async"><img class="ft ft--s" src="./assets/home/tel-scuro-agenda.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></div></div></div></div>
+  </div>
+  <div class="tre">
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Il tuo calendario</h3><p>Google Calendar, iCloud o uno nuovo.</p></summary><div><p>Segni le lezioni dove le segni già: l'app le conta. I dati mancanti li scrive il cliente da un link personale.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-tel"/></svg></span><h3>Il tuo nome</h3><p>Nei messaggi, nella pagina e in Coach.</p></summary><div><p>Con Zenit Coach il cliente si allena con la tua scheda: video sotto ogni esercizio, timer, serie e carichi che vedi anche tu.</p></div></details>
+    <details class="tess gira"><summary><span class="tondo"><svg class="ico"><use href="#i-giro"/></svg></span><h3>Light o Completa</h3><p>Parti leggero, aggiungi dopo.</p></summary><div><p>Light: gli avvisi arrivano a te, ai clienti non parte niente. Completa: in più i messaggi WhatsApp. Cambi quando vuoi, allo stesso prezzo.</p></div></details>
+  </div>
+</section>
+
+<section class="blocco" id="decidi" aria-labelledby="t-dec">
+  <div class="sez-testa">
+    <h2 id="t-dec">Cosa resta a te</h2>
+    <p class="lead">Zenit raccoglie e ti avvisa. Tu decidi.</p>
+  </div>
+  <div class="tre">
+    <div class="tess gira"><span class="tondo"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg></span><h3>Quali messaggi partono</h3><p>Li accendi uno per uno.</p></div>
+    <div class="tess gira"><span class="tondo"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg></span><h3>Cosa fa Vega</h3><p>Niente senza il tuo sì.</p></div>
+    <div class="tess gira"><span class="tondo"><svg class="ico" aria-hidden="true"><use href="#i-scudo"/></svg></span><h3>I dati restano tuoi</h3><p>Noi li trattiamo per conto tuo (art. 28 GDPR).</p></div>
+  </div>
+</section>
+
+<section class="sez">
+  <div class="chiudi">
+    <h2>Guardala con i tuoi occhi.</h2>
+    <p class="lead">Un'app con clienti di esempio, senza iscriverti.</p>
+    <div class="tasti" style="justify-content:center"><a class="btn pri btn-fr" href="https://zenit-area-prova.zenitpt-business.workers.dev/demo">Apri la demo<span class="fr"><svg class="ico" aria-hidden="true"><use href="#i-freccia"/></svg></span></a><a class="btn gr" href="https://zenitpt.it/prezzi.html">Prova 14 giorni, oggi 0 €</a></div>
+    <p class="picc-t">Clienti e messaggi della demo sono di esempio: non parte niente verso nessuno. Domande? <a href="https://wa.me/393387591818?text=Ciao%2C%20sono%20un%20PT%20e%20vorrei%20capire%20ZenitPT">Scrivici su WhatsApp</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="piede"><div class="giro">
+  <div class="piede-g">
+    <div><a class="marchio" href="https://zenitpt.it/index.html"><span class="logo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>ZenitPT</a>
+      <p style="margin-top:10px">La segretaria IA dei personal trainer. Scrivici a <a href="mailto:info@zenitpt.it">info@zenitpt.it</a> o seguici su <a href="https://www.instagram.com/zenit_pt/" target="_blank" rel="noopener">Instagram</a>.</p></div>
+    <div><h2 class="piede-t">Prodotto</h2><ul><li><a href="https://zenitpt.it/funzioni.html">Funzioni</a></li><li><a href="https://zenitpt.it/prezzi.html">Prezzi</a></li><li><a href="https://zenitpt.it/novita.html">Novità</a></li><li><a href="https://zenitpt.it/aziende.html">Studi e aziende</a></li><li><a href="https://zenitpt.it/confronto-app-personal-trainer.html">Confronto con le alternative</a></li></ul></div>
+    <div><h2 class="piede-t">Guide</h2><ul><li><a href="https://zenitpt.it/guide.html">Tutte le guide</a></li><li><a href="https://zenitpt.it/domande.html">Domande</a></li><li><a href="https://zenitpt.it/come-scegliere-app-personal-trainer.html">Come scegliere un'app</a></li><li><a href="https://zenitpt.it/guide.html#gestionale">Gestionale</a></li><li><a href="https://zenitpt.it/guide.html#whatsapp">Prenotazioni su WhatsApp</a></li></ul></div>
+    <div><h2 class="piede-t">Dati e regole</h2><ul><li><a href="https://zenitpt.it/tos.html">Termini di servizio</a></li><li><a href="https://zenitpt.it/pp.html">Privacy</a></li><li><a href="https://zenitpt.it/dpa.html">Accordo sui dati (art. 28)</a></li><li><a href="https://zenitpt.it/informativa-clienti.html">Informativa per i clienti</a></li></ul></div>
+  </div>
+  <p class="legale">Mattias Zoratto · ZenitPT · Via Dante Alighieri 16, 33040 Pradamano (UD) · P.IVA 03084430309. Il sito non usa cookie: contiamo le visite senza sapere chi sei.<br>WhatsApp e Meta sono marchi di Meta Platforms; ZenitPT non è affiliata né approvata da Meta. I marchi citati appartengono ai rispettivi titolari.</p>
+</div></footer>
+
+<script src="./b.js?v=20261204a" defer></script>
+<script src="./vivo.js?v=20261127g" defer></script>
+<script src="./vega.js?v=20261219b" defer></script>
+</body>
+</html>
+
+<script>
+(function(){var c=document.getElementById('clienti'),l=document.getElementById('lezioni');if(!c)return;
+function f(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):(r+' min');}
+function conta(){var n=+c.value,L=+l.value;document.getElementById('o-clienti').value=n;document.getElementById('o-lezioni').value=L;
+document.getElementById('totale').textContent=f(L+L*0.6+n*4/4.33+n);}
+c.addEventListener('input',conta);l.addEventListener('input',conta);conta();})();
+</script>

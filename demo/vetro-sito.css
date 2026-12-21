@@ -1,0 +1,61 @@
+/* ZenitPT sito, vetro come l'app (proposta 11/12/2026). Si carica DOPO b.css. Cambia solo la veste: testi, prezzi e struttura restano.
+   Regole prese dall'app (area-pt/REGOLE_INTERFACCIA.md, vetro): carte di vetro senza bordo, fascia verde in alto, mai vetro su vetro, fondo pieno con «riduci trasparenza» e sui telefoni deboli (html.poco). */
+
+/* Chiaro e scuro, come l'app: il tema lo sceglie la pagina (data-tema="scuro" sull'html, script in testa e tasto luna/sole come prima).
+   I colori base sono quelli di b.css, qui ripetuti per le pagine che non lo caricano (le tre di rinvio). */
+:root {
+  color-scheme: light; --sfondo: #f2f2f7; --carta: #fff; --testo: #141418;
+  --vs-fascia: linear-gradient(color-mix(in srgb, rgb(14,98,74) 42%, var(--sfondo)), rgba(14,98,74,.16) 50%, rgba(14,98,74,0));
+  --vs-fondo: rgba(255,255,255,.56); --vs-fondo-2: rgba(255,255,255,.4);
+  --vs-blur: blur(20px) saturate(165%);
+  --vs-ombra: 0 1px 2px rgba(20,20,30,.05), 0 12px 30px -16px rgba(20,20,30,.22);
+  --tenue: #40404a;
+}
+:root[data-tema="scuro"] {
+  color-scheme: dark; --sfondo: #000; --carta: #1c1c1e; --testo: #f2f2f7;
+  --vs-fascia: linear-gradient(color-mix(in srgb, rgb(14,98,74) 88%, var(--sfondo)), rgba(14,98,74,.4) 40%, rgba(14,98,74,0));
+  --vs-fondo: rgba(42,42,46,.6); --vs-fondo-2: rgba(58,58,64,.45);
+  --vs-ombra: 0 1px 2px rgba(0,0,0,.3), 0 14px 32px -16px rgba(0,0,0,.7);
+  --tenue: #a8a8b3;
+}
+
+/* ---- sfondo: un solo verde dall'alto, lo stesso della Home dell'app (19/12/2026, Mattias: «attento ai colori, no sfondo vecchio»). Scorre con la pagina e sta fermo. ---- */
+:root { background: var(--sfondo); }
+body { background: transparent; position: relative; }
+body::before { content: ""; position: absolute; inset: 0 0 auto; height: max(62vh, 560px); z-index: -1; pointer-events: none; background: var(--vs-fascia); }
+/* grana fine e fissa sopra le macchie: spezza le bande delle sfumature sul nero (dithering), costa una tessera ripetuta e nessun movimento */
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .03;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root[data-tema="scuro"] body::after { opacity: .03;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---- carte di vetro: fondo semitrasparente, sfocatura sul contenitore, niente bordo (solo ombra morbida) ---- */
+.carta, .tess, .dato, .cursore, .chiudi, .gruppo.chiudi, .faq details, .g-sez > .g-in, .legal__toc, .legal__box, .f-foglio .tre,
+.z-pagina .card, .z-pagina .voci > li {
+  background: var(--vs-fondo); -webkit-backdrop-filter: var(--vs-blur); backdrop-filter: var(--vs-blur);
+  border: 0; box-shadow: var(--vs-ombra);
+}
+.salti a, .guide-l a { background: var(--vs-fondo); -webkit-backdrop-filter: var(--vs-blur); backdrop-filter: var(--vs-blur); box-shadow: var(--vs-ombra); }
+/* vetro su vetro no: dentro una carta di vetro i riquadri non hanno sfocatura né fondo proprio */
+:is(.carta, .chiudi, .g-sez > .g-in, .f-foglio .tre, .legal__box) :is(.tess, .dato, .cursore, .carta, .faq details) {
+  background: var(--vs-fondo-2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+
+/* ---- ripiego: fondo pieno se la sfocatura non c'è, con «riduci trasparenza» o sui telefoni deboli ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .carta, .tess, .dato, .cursore, .chiudi, .gruppo.chiudi, .faq details, .g-sez > .g-in, .legal__toc, .legal__box, .f-foglio .tre, .z-pagina .card, .z-pagina .voci > li, .salti a, .guide-l a,
+  :is(.carta, .chiudi, .g-sez > .g-in, .f-foglio .tre, .legal__box) :is(.tess, .dato, .cursore, .carta, .faq details) { background: var(--carta); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .carta, .tess, .dato, .cursore, .chiudi, .gruppo.chiudi, .faq details, .g-sez > .g-in, .legal__toc, .legal__box, .f-foglio .tre, .z-pagina .card, .z-pagina .voci > li, .salti a, .guide-l a,
+  :is(.carta, .chiudi, .g-sez > .g-in, .f-foglio .tre, .legal__box) :is(.tess, .dato, .cursore, .carta, .faq details) { background: var(--carta); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+html.poco :is(.carta, .tess, .dato, .cursore, .chiudi, .gruppo.chiudi, .faq details, .g-sez > .g-in, .legal__toc, .legal__box, .f-foglio .tre, .z-pagina .card, .z-pagina .voci > li, .salti a, .guide-l a) {
+  background: color-mix(in srgb, var(--carta) 86%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+
+/* segnaposto dei campi leggibile (>= 4,5:1) nei due temi */
+::placeholder { color: var(--tenue); opacity: 1; }
+
+/* barra in alto un po' piu' opaca (il testo che le scorre sotto non deve leggersi), solo dove b.css non la vuole piena */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { @media not (prefers-reduced-transparency: reduce) { :root { --v-barra: rgba(255,255,255,.8); } :root[data-tema="scuro"] { --v-barra: rgba(30,30,34,.9); } } }
